@@ -8,6 +8,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.MotorConstants;
 
 public class Shooter extends SubsystemBase {
+    private static final double SHOOTER_ON_THRESHOLD = 0.1 // rotations per second
+
     private Vision vision;
     private TalonFX leftShooterMotor = new TalonFX(MotorConstants.LEFT_SHOOTER_DEVICE_ID);
     private TalonFX middleShooterMotor = new TalonFX(MotorConstants.MIDDLE_SHOOTER_DEVICE_ID);
@@ -87,9 +89,9 @@ public class Shooter extends SubsystemBase {
 
 
     public boolean isShooterOn() {
-        return Math.abs(leftShooterMotor.getVelocity().getValueAsDouble()) > .1 ||
-                Math.abs(middleShooterMotor.getVelocity().getValueAsDouble()) > 0.1 ||
-                Math.abs(rightShooterMotor.getVelocity().getValueAsDouble()) > 0.1;
+        return Math.abs(getLeftShooterVelocity()) > SHOOTER_ON_THRESHOLD ||
+                Math.abs(getMiddleShooterVelocity()) > SHOOTER_ON_THRESHOLD ||
+                Math.abs(getRightShooterVelocity()) > SHOOTER_ON_THRESHOLD;
     }
 
 }
